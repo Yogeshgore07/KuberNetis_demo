@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oracle 10g XE + Nginx Student Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <p class="eyebrow">NGINX REVERSE PROXY &middot; JAVA JDBC &middot; ORACLE 10g XE</p>
+        <h1>Student Directory</h1>
+      </div>
+      <div class="status-badge" id="statusBadge">
+        <span class="dot"></span>
+        <span id="statusText">Checking Oracle 10g XE...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Add Student Form -->
+    <section class="card">
+      <h2>Add Student Record</h2>
+      <p class="muted">Saves directly to local <code>STUDENTS_DEMO</code> table in Oracle 10g XE via Nginx <code>/api/students</code>.</p>
+
+      <form id="studentForm" class="form">
+        <label>
+          <span>Full Name</span>
+          <input type="text" id="name" placeholder="e.g. Yogesh Gore" required />
+        </label>
+        <label>
+          <span>Course</span>
+          <input type="text" id="course" placeholder="e.g. DevOps &amp; CI/CD" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" id="email" placeholder="e.g. yogesh@example.com" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Save to Oracle DB</button>
+        <p id="formMessage" class="form-msg" role="status"></p>
+      </form>
+
+      <div class="db-meta" id="dbMeta">
+        <div><strong>Driver:</strong> <code>ojdbc14.jar</code> (Thin)</div>
+        <div><strong>Proxy:</strong> Nginx &rarr; Java API (:8081) &rarr; Oracle XE (:1521)</div>
+      </div>
+    </section>
+
+    <!-- Live Table -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Records in Oracle 10g XE</h2>
+          <p class="muted" id="recordCount">Loading records...</p>
+        </div>
+        <button type="button" id="refreshBtn" class="btn btn-outline">Refresh</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Course</th>
+              <th>Email</th>
+              <th>Created</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="studentsBody">
+            <tr>
+              <td colspan="6" class="empty">Loading from Oracle 10g XE...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

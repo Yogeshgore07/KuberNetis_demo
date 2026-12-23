@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: oracle-db-config
+data:
+  # host.minikube.internal points to your Windows host where Oracle 10g XE runs
+  DB_HOST: "host.minikube.internal"
+  DB_PORT: "1521"
+  DB_SID: "XE"
+  APP_PORT: "8081"
