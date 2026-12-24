@@ -1,0 +1,46 @@
+name: Oracle Nginx App CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Compile Java backend
+        run: javac -cp backend/lib/ojdbc14.jar backend/AppServer.java
+
+      - name: Build Backend Docker image
+        run: docker build -t oracle-xe-backend:ci ./backend
+
+      - name: Build Nginx Frontend Docker image
+        run: docker build -t oracle-xe-nginx:ci -f ./nginx/Dockerfile .
+
+      - name: Test Nginx configuration syntax
+        run: docker run --rm --add-host backend:127.0.0.1 --entrypoint nginx oracle-xe-nginx:ci -t
+
+      - name: Validate Kubernetes YAML manifests
+        run: |
+          pip install -q pyyaml
+          python3 -c "
+          import glob, yaml
+          for path in sorted(glob.glob('k8s/*.yaml')):
+              with open(path) as f:
+                  docs = list(yaml.safe_load_all(f))
+              assert docs, f'{path} is empty'
+              print(f'[OK] {path} ({len(docs)} manifest(s))')
+          "
